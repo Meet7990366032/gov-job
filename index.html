@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SarkariExam Hub - Government Job Notifications</title>
+    <meta name="description"
+        content="Find the latest government jobs, exam criteria, age limits, and more for UPSC, SSC, Banking, and Railways.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <i data-lucide="building-2" class="logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Sarkari<span>Hub</span></h1>
+                    <p>Your Gateway to Govt. Service</p>
+                </div>
+            </div>
+            <!-- Simple Search -->
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" id="searchInput" placeholder="Search by Exam (e.g., UPSC, SSC)...">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container main-layout">
+
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <div class="filter-group">
+                <h3><i data-lucide="filter"></i> Filters</h3>
+                <button id="resetFilters">Reset All</button>
+            </div>
+
+            <div class="filter-section">
+                <h4>Qualification</h4>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="qualification" value="10th Pass">
+                    <span class="checkmark"></span> 10th Pass
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="qualification" value="12th Pass">
+                    <span class="checkmark"></span> 12th Pass
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="qualification" value="Graduate">
+                    <span class="checkmark"></span> Graduate (Any)
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="qualification" value="Engineers">
+                    <span class="checkmark"></span> B.Tech / B.E
+                </label>
+            </div>
+
+            <div class="filter-section">
+                <h4>Your Age</h4>
+                <div class="range-slider">
+                    <input type="range" id="ageSlider" min="18" max="40" value="40">
+                    <div class="range-value">Up to <span id="ageDisplay">40</span> years</div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Sector</h4>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="sector" value="UPSC">
+                    <span class="checkmark"></span> UPSC / Civil Services
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="sector" value="Banking">
+                    <span class="checkmark"></span> Banking (IBPS/SBI)
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="sector" value="SSC">
+                    <span class="checkmark"></span> SSC
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="sector" value="Railways">
+                    <span class="checkmark"></span> Railways
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" name="sector" value="Defence">
+                    <span class="checkmark"></span> Defence
+                </label>
+            </div>
+        </aside>
+
+        <!-- Job Grid -->
+        <main class="job-feed">
+            <div class="feed-header">
+                <h2 id="resultsCount">Latest Notifications</h2>
+                <div class="sort-options">
+                    <span>Sort by:</span>
+                    <select id="sortSelect">
+                        <option value="date">Date (Newest)</option>
+                        <option value="salary">Salary (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="jobGrid" class="job-grid">
+                <!-- Cards Injected Here -->
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <i data-lucide="file-x-2"></i>
+                <h3>No exams matched your criteria</h3>
+                <p>Try adjusting your filters to see more results.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="jobModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close"><i data-lucide="x"></i></button>
+            <div id="modalBody">
+                <!-- Details Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
